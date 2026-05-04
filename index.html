@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPay</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+<div id="loginPage">
+<div class="login-wrap">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="login-logo">
+        <div class="ico">E</div>
+        <div class="name">EduPay</div>
+      </div>
+      <p>Student Payment Management System</p>
+    </div>
+    <div class="login-body">
+      <div class="role-tabs">
+        <button class="role-tab active" onclick="switchRole('admin',this)">👨‍💼 Admin</button>
+        <button class="role-tab" onclick="switchRole('student',this)">👨‍🎓 Student</button>
+      </div>
+      <div class="form-group">
+        <label>Username / Email</label>
+        <input type="text" id="loginUser" placeholder="Enter username" value="admin">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="Enter password" value="admin123">
+      </div>
+      <button class="login-btn" onclick="doLogin()">Sign In →</button>
+      <div class="demo-hint">Demo — Admin: admin / admin123 · Student: STU001 / stu123</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- APP (hidden until login) -->
+<div id="appPage" class="app" style="display:none">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="brand">
+        <span>E</span>
+        <span class="text">EduPay</span>
+      </div>
+      <div class="role-badge" id="sideRoleLabel">Admin Panel</div>
+    </div>
+    <nav class="sidebar-nav" id="sideNav"></nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user" onclick="doLogout()">
+        <div class="avatar" id="sideAvatar">A</div>
+        <div class="info">
+          <div class="name" id="sideUserName">Administrator</div>
+          <div class="email" id="sideUserEmail">admin@edupay.io</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      <div class="topbar-actions" id="topbarActions"></div>
+    </div>
+    <div class="content" id="mainContent"></div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal" id="modalBox">
+    <div class="modal-header">
+      <span class="modal-title" id="modalTitle"></span>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toastContainer"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
